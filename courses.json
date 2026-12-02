@@ -31,21 +31,22 @@
       ],
       "shortcuts": [
         {
-          "label": "题库",
-          "hash": "bank"
+          "hash": "bank",
+          "label": "题库"
         },
         {
-          "label": "知识点",
-          "hash": "map"
+          "hash": "map",
+          "label": "知识点"
         },
         {
-          "label": "错题本",
-          "hash": "mistakes"
+          "hash": "mistakes",
+          "label": "错题本"
         }
       ],
       "siteKey": "disease-biology",
       "framework": false,
-      "icon": "./icons/disease-biology.png"
+      "icon": "./icons/disease-biology.png",
+      "status": "ready"
     },
     {
       "id": "regional-anatomy",
@@ -63,19 +64,20 @@
       ],
       "shortcuts": [
         {
-          "label": "知识点",
-          "hash": "chapters"
+          "hash": "chapters",
+          "label": "知识点"
         },
         {
-          "label": "口诀",
-          "hash": "mnemonics"
+          "hash": "mnemonics",
+          "label": "口诀"
         },
         {
-          "label": "题库",
-          "hash": "bank"
+          "hash": "bank",
+          "label": "题库"
         }
       ],
-      "icon": "./icons/regional-anatomy.png"
+      "icon": "./icons/regional-anatomy.png",
+      "status": "ready"
     },
     {
       "id": "signal-transduction",
@@ -89,7 +91,8 @@
       ],
       "shortcuts": [],
       "siteKey": "signal-transduction",
-      "framework": false
+      "framework": false,
+      "status": "planned"
     },
     {
       "id": "diagnostics",
@@ -103,7 +106,8 @@
       ],
       "shortcuts": [],
       "siteKey": "diagnostics",
-      "framework": false
+      "framework": false,
+      "status": "planned"
     },
     {
       "id": "therapeutics",
@@ -117,7 +121,8 @@
       ],
       "shortcuts": [],
       "siteKey": "therapeutics",
-      "framework": false
+      "framework": false,
+      "status": "planned"
     },
     {
       "id": "human-development",
@@ -131,7 +136,8 @@
       ],
       "shortcuts": [],
       "siteKey": "human-development",
-      "framework": false
+      "framework": false,
+      "status": "planned"
     },
     {
       "id": "urinary-system",
@@ -146,20 +152,8 @@
         "资料索引",
         "题库待核"
       ],
-      "shortcuts": [
-        {
-          "label": "章节",
-          "hash": "chapters"
-        },
-        {
-          "label": "资料",
-          "hash": "materials"
-        },
-        {
-          "label": "题库",
-          "hash": "bank"
-        }
-      ]
+      "shortcuts": [],
+      "status": "planned"
     },
     {
       "id": "immune-system-diseases",
@@ -174,20 +168,8 @@
         "资料索引",
         "题库待核"
       ],
-      "shortcuts": [
-        {
-          "label": "章节",
-          "hash": "chapters"
-        },
-        {
-          "label": "资料",
-          "hash": "materials"
-        },
-        {
-          "label": "题库",
-          "hash": "bank"
-        }
-      ]
+      "shortcuts": [],
+      "status": "planned"
     },
     {
       "id": "cardiovascular-system",
@@ -204,18 +186,19 @@
       ],
       "shortcuts": [
         {
-          "label": "章节",
-          "hash": "chapters"
+          "hash": "chapters",
+          "label": "章节"
         },
         {
-          "label": "资料",
-          "hash": "materials"
+          "hash": "materials",
+          "label": "资料"
         },
         {
-          "label": "题库",
-          "hash": "bank"
+          "hash": "bank",
+          "label": "题库"
         }
-      ]
+      ],
+      "status": "framework"
     },
     {
       "id": "hematology",
@@ -230,20 +213,8 @@
         "资料索引",
         "题库待核"
       ],
-      "shortcuts": [
-        {
-          "label": "章节",
-          "hash": "chapters"
-        },
-        {
-          "label": "资料",
-          "hash": "materials"
-        },
-        {
-          "label": "题库",
-          "hash": "bank"
-        }
-      ]
+      "shortcuts": [],
+      "status": "planned"
     }
   ]
 }

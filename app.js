@@ -1,6 +1,89 @@
+/* Generated performance runtime; source: course-atlas/shared */
+window.StudyBuildVersion="20261202-stability1";
 (() => {
   'use strict';
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const target = () => document.querySelector('#main, #app');
+  function fail(message = '页面资料暂时无法载入。请重试，或返回课程首页。') {
+    const el = target();
+    if (el) el.innerHTML = `<section class="content-panel load-error" role="alert"><h1>暂时无法打开内容</h1><p>${escape(message)}</p><button type="button" class="button" data-reload-page>重试</button> <a class="button" href="#home">返回首页</a></section>`;
+  }
+  function params(raw) {
+    const result = new URLSearchParams(raw);
+    for (const key of ['page', 'image', 'paragraph']) {
+      if (result.has(key) && !/^[1-9]\d{0,6}$/.test(result.get(key))) result.delete(key);
+    }
+    return result;
+  }
+  function page(value, first, last) {
+    const n = Number(value);
+    return Math.min(last, Math.max(first, Number.isSafeInteger(n) ? n : first));
+  }
+  // Availability remains explicit when the optional provenance UI fails to load.
+  window.SourceYears ||= {source:()=>'',question:()=>'',citation:()=>'',label:()=> '年份信息暂不可用'};
+  function parseRoute(hash, defaultPage='home') {
+    const raw=String(hash||'').replace(/^#/,'')||defaultPage, parts=raw.split('?');let tokens;
+    try { tokens=parts[0].split('/').map(decodeURIComponent); } catch { tokens=['missing']; }
+    if(raw.length>8192)tokens=['missing'];
+    return {name:tokens[0]||defaultPage,id:tokens[1]||'',path:tokens.join('/')||defaultPage,params:params(parts.slice(1).join('?'))};
+  }
+  window.StudyRuntime = {fail, params, page, escape, parseRoute};
+  document.addEventListener('DOMContentLoaded',()=>{if(!window.StudyBooted)fail('必要脚本未载入，请重试。');});
+  const base = new URL('./', location.href);
+  function variant(original, size = 'preview') {
+    try {
+      const url = new URL(original, location.href);
+      if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return original;
+      const path = decodeURIComponent(url.pathname.slice(base.pathname.length));
+      if (!/^(?:images|netter|study-images|assets)\/.+\.(?:jpe?g|png)$/i.test(path)) return original;
+      return new URL('optimized/' + path + (size === 'thumb' ? '.thumb.webp' : '.preview.webp'), base).href + '?v=20261201-p2';
+    } catch { return original; }
+  }
+  function image(original, options = {}) {
+    const src = variant(original, options.size);
+    const dimensions = options.width && options.height ? ` width="${Number(options.width)}" height="${Number(options.height)}"` : '';
+    return `<img src="${escape(src)}" data-medical-image data-original="${escape(original)}" data-preview="${escape(src)}" data-loading="true" alt="${escape(options.alt || '医学图片')}"${dimensions} loading="${options.eager ? 'eager' : 'lazy'}" decoding="async"${options.className ? ` class="${escape(options.className)}"` : ''}>`;
+  }
+  window.StudyMedia = {variant, image};
+  document.addEventListener('load', event => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    img.removeAttribute('data-loading');
+    if (img._mediaStatus) { img._mediaStatus.remove(); img._mediaStatus = null; }
+  }, true);
+  document.addEventListener('error', event => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement) || !img.matches('[data-medical-image]') || img._mediaStatus) return;
+    img.hidden = true;
+    const status = document.createElement('span');
+    status.className = 'media-error'; status.setAttribute('role', 'status');
+    status.append(document.createTextNode('图片暂时无法加载。 '));
+    const retry = document.createElement('button'); retry.type = 'button'; retry.className = 'button'; retry.textContent = '重试图片';
+    retry.addEventListener('click', () => {
+      status.remove(); img._mediaStatus = null; img.hidden = false;
+      const url = new URL(img.dataset.preview || img.dataset.original, location.href); url.searchParams.set('retry', Date.now()); img.src = url.href;
+    });
+    status.append(retry);
+    const original = document.createElement('a'); original.href = img.dataset.original; original.target = '_blank'; original.rel = 'noopener noreferrer'; original.textContent = ' 查看高清原图'; status.append(original);
+    (img.closest('button, a') || img).insertAdjacentElement('afterend', status); img._mediaStatus = status;
+  }, true);
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-reload-page]')) location.reload();
+    const button = event.target.closest('[data-load-original]');
+    if (!button) return;
+    const img = document.querySelector('#info-dialog img[data-medical-image]');
+    if (img) { img.hidden = false; img.src = img.dataset.original; button.disabled = true; button.textContent = '已载入高清原图'; }
+  });
+})();
+
+/* End generated performance runtime. */
+(() => {
+  'use strict';
+window.StudyBooted=true;
+if(!window.StudyRuntime){document.querySelector('#main,#app').innerHTML='<section role="alert"><h1>必要脚本未载入</h1><p>请检查网络后刷新页面。</p><a href="">重新打开</a></section>';return;}
+
   const $ = selector => document.querySelector(selector);
+  if(!Array.isArray(window.PORTAL_COURSES)||!window.StudyLinks){window.StudyRuntime.fail('课程目录文件未载入，请重试。');return;}
   const auth=window.PortalAuth,links=window.StudyLinks;
   const state={courses:window.PORTAL_COURSES||[],semesters:window.PORTAL_SEMESTERS||[],semester:'all',view:'all',page:'courses',search:'',user:null,favorites:[],checking:false};
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -8,10 +91,10 @@
   function toast(message){clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').hidden=false;toastTimer=setTimeout(()=>{$('#toast').hidden=true},5000);}
   function courseUrl(course,hash){return links?.courseUrl(course,hash)||'';}
   function filteredCourses(){const q=state.search.trim().toLocaleLowerCase();return state.courses.filter(c=>(state.semester==='all'||c.semester===state.semester)&&(state.view!=='mine'||state.favorites.includes(c.id))&&(!q||[c.name,c.subtitle,...(c.tags||[])].join(' ').toLocaleLowerCase().includes(q)));}
-  function isPrepared(c){return c.id==='disease-biology'||c.framework||!!courseUrl(c);}
+  function isPrepared(c){return !!courseUrl(c);}
   function courseCard(c){
     const url=courseUrl(c),saved=state.favorites.includes(c.id),featured=c.id==='disease-biology';
-    const status=c.framework?(url?'内容整理中':'网址待接入'):(url?'已有学习内容':'未完待续');
+    const status=url?(c.framework?'内容整理中':'已有学习内容'):'待建设';
     return `<article class="course-card ${featured?'featured':''}" data-course-id="${esc(c.id)}"><div class="course-top"><span class="course-kicker">${featured?'基础整合课程':c.id==='regional-anatomy'?'局部解剖课程':'系统疾病课程'}</span><button class="favorite-button" type="button" data-favorite="${esc(c.id)}" aria-pressed="${saved}" aria-label="${saved?'取消收藏':'收藏'}${esc(c.name)}">${saved?'★':'☆'}</button></div><h4>${c.icon?`<img class="course-specific-icon" src="${esc(c.icon)}" alt="">`:""}${url?`<a href="${esc(url)}" data-visit="${esc(c.id)}">${esc(c.name)}</a>`:esc(c.name)}</h4><p>${esc(c.subtitle)}</p><div class="course-bottom"><span class="course-status">${status}</span>${url?`<a class="course-enter" href="${esc(url)}" data-visit="${esc(c.id)}">进入课程</a>`:`<button class="course-enter" type="button" data-course-info="${esc(c.id)}">查看安排</button>`}</div>${url&&(c.shortcuts||[]).length?`<nav class="course-shortcuts" aria-label="${esc(c.name)}快捷入口">${c.shortcuts.map(s=>`<a href="${esc(courseUrl(c,s.hash))}" data-visit="${esc(c.id)}">${esc(s.label)}</a>`).join('')}</nav>`:''}</article>`;
   }
   function renderSemesterTabs(){
@@ -25,7 +108,7 @@
     const groups=state.semesters.filter(s=>prepared.some(c=>c.semester===s.id));
     let html=state.view==='mine'?'<p class="mine-description">课程收藏保存在此浏览器，按学习账号区分。</p>':'';
     html+=groups.map(s=>`<section class="semester-group" aria-labelledby="term-${esc(s.id)}"><div class="semester-heading"><h3 id="term-${esc(s.id)}">${esc(s.name)}</h3><span>${s.id==='y3s1'?'系统疾病课程':'基础整合课程'}</span></div><div class="course-grid">${prepared.filter(c=>c.semester===s.id).map(courseCard).join('')}</div></section>`).join('');
-    if(pending.length)html+=`<details class="future-courses" ${!prepared.length||state.search.trim()||state.view==='mine'?'open':''}><summary>其他课程 · 未完待续</summary>${state.semesters.filter(s=>pending.some(c=>c.semester===s.id)).map(s=>`<div class="future-group"><strong>${esc(s.name)}</strong><p>${pending.filter(c=>c.semester===s.id).map(c=>esc(c.name)).join(' · ')}</p></div>`).join('')}</details>`;
+    if(pending.length)html+=`<details class="future-courses" ${!prepared.length||state.search.trim()||state.view==='mine'?'open':''}><summary>其他课程 · 未完待续</summary>${state.semesters.filter(s=>pending.some(c=>c.semester===s.id)).map(s=>`<div class="future-group"><strong>${esc(s.name)}</strong><p>${pending.filter(c=>c.semester===s.id).map(c=>`<button type="button" class="text-button" data-course-info="${esc(c.id)}">${esc(c.name)} · 待建设</button>`).join(' · ')}</p></div>`).join('')}</details>`;
     $('#course-list').innerHTML=html;
   }
   const pageTitles={courses:['课程总入口','温医大整合课程','按学期找课程，从已有内容接着学。'],mine:['温医大整合课程','我的课程','把常用课程收在一起，随时回来学习。'],atlas:['共享医学资料','医学图谱','解剖、组织病理、影像与局解资料，集中查找。'],updates:['温医大整合课程','更新日志','查看各课程与共享资料的整理进度。']};
@@ -38,7 +121,7 @@
     if(focus){window.scrollTo({top:0,behavior:'auto'});$('#main').focus({preventScroll:true});}
   }
   function accountDialog(){if(!state.user){startLogin();return;}$('#account-name').textContent='当前账号 · '+state.user.username;$('#manage-account').href=auth.accountUrl;if(!$('#account-dialog').open)$('#account-dialog').showModal();}
-  function applyRoute(focus=false){const key=location.hash.slice(1).split('?')[0]||'courses';state.page=key==='mine'?'mine':Object.hasOwn(pageTitles,key)?key:'courses';renderPage(focus);if(key==='account'&&accountReady)accountDialog();}
+  function applyRoute(focus=false){const key=window.StudyRuntime.parseRoute(location.hash,'courses').name;state.page=key==='mine'?'mine':Object.hasOwn(pageTitles,key)?key:'courses';renderPage(focus);if(key==='account'&&accountReady)accountDialog();}
   function renderAccount(){$('#account-actions').innerHTML=state.user?`<button type="button" class="button account-button account-label" data-account>${esc(state.user.username)}</button>`:`<button class="button account-button" type="button" data-login ${state.checking?'disabled':''}>${state.checking?'确认登录中…':'登录 / 注册'}</button>`;}
   function recentVisits(){try{const rows=JSON.parse(localStorage.getItem('course-portal-recent-v1')||'[]');return Array.isArray(rows)?rows.filter(i=>i&&typeof i.id==='string'&&Number.isFinite(i.time)&&Math.abs(i.time)<8640000000000000).slice(0,3):[];}catch{return [];}}
   function renderRecent(){const rows=recentVisits().map(i=>({...i,course:state.courses.find(c=>c.id===i.id)})).filter(i=>i.course&&courseUrl(i.course));$('#recent-visits').innerHTML=rows.length?rows.map(i=>`<a class="recent-link" href="${esc(courseUrl(i.course))}" data-visit="${esc(i.id)}"><strong>${esc(i.course.name)}</strong><span>${esc(new Intl.DateTimeFormat('zh-CN',{month:'numeric',day:'numeric'}).format(new Date(i.time)))} · 此浏览器</span></a>`).join(''):'<p class="secondary">进入一门课程后，会在这里留下访问记录。</p>';}
@@ -57,7 +140,7 @@
     const term=event.target.closest('[data-semester]');if(term){if(term.dataset.semester==='all'||state.semesters.some(s=>s.id===term.dataset.semester)){state.semester=term.dataset.semester;renderCourses();}return;}
     const visit=event.target.closest('[data-visit]');if(visit){recordVisit(visit.dataset.visit);return;}
     const star=event.target.closest('[data-favorite]');if(star){favorite(star.dataset.favorite);return;}
-    const course=event.target.closest('[data-course-info]');if(course){const c=state.courses.find(c=>c.id===course.dataset.courseInfo);if(c)resourceInfo(c.name,c.framework?'章节目录、课件来源和分类题库框架已准备，知识点正文及题目继续核对。':'本课程资料将随教学进度继续补充。');return;}
+    const course=event.target.closest('[data-course-info]');if(course){const c=state.courses.find(c=>c.id===course.dataset.courseInfo);if(c)resourceInfo(c.name,'本课程待建设，目前暂无可浏览的章节、资料或题库。课程资料将随教学进度补充。');return;}
     if(event.target.closest('[data-login]')){startLogin();return;}
     if(event.target.closest('[data-account]')){if(state.checking){toast('正在确认登录状态，请稍候。');return;}accountDialog();return;}
     const close=event.target.closest('[data-close-dialog]');if(close){close.closest('dialog').close();return;}

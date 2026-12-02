@@ -11,3 +11,12 @@ main{min-height:70vh;outline:none}.welcome{padding:35px 0 28px;display:flex;alig
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .course-card h4{display:flex;align-items:center;gap:12px}.course-specific-icon{width:44px;height:44px;object-fit:contain;border-radius:10px;flex:0 0 auto}
+/* Generated media styles; source: media.css */
+/* Derived previews never replace the archival original. */
+img[data-medical-image]{max-width:100%;height:auto;background:#edf1ee;object-fit:contain}
+img[data-medical-image][data-loading]{background:linear-gradient(100deg,#edf1ee,#f7f8f5,#edf1ee)}
+.media-error{display:block;padding:16px;min-height:100px;background:#f3f5f1;color:#41534b;font-size:14px;line-height:1.8}
+.media-error a{display:inline-block;text-decoration:underline}.load-error{margin:24px;max-width:760px}
+.netter-page img{aspect-ratio:auto}.photo-card img[data-medical-image]{width:100%;object-fit:contain}
+.image-open img[data-medical-image]{width:100%;height:100%;object-fit:contain}
+@media(max-width:650px){.filters>*{min-width:0;max-width:100%}.filter-select{width:100%;flex-basis:100%}#bankJump{max-width:100%;flex-wrap:wrap}.bank-runner,.bank-progress,.bank-toolbar{min-width:0;max-width:100%}.container{overflow-wrap:anywhere}.question-stem{overflow-wrap:anywhere}}
