@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Existing site medical library associations (additive v1)",
+  "type": "object",
+  "required": ["schemaVersion", "courseId", "sharedResources", "chapterMetadata", "questionMetadata", "diseases"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "courseId": {"type": "string", "minLength": 1},
+    "sharedResources": {"type": "array", "items": {"type": "object", "required": ["title", "url"], "properties": {"title": {"type": "string"}, "url": {"type": "string", "pattern": "^https://"}}}},
+    "labels": {"type": "object", "additionalProperties": {"type": "string"}},
+    "chapterMetadata": {"type": "object", "additionalProperties": {"$ref": "#/$defs/association"}},
+    "questionMetadata": {"type": "object", "additionalProperties": {"$ref": "#/$defs/association"}},
+    "diseases": {"type": "array", "items": {"$ref": "#/$defs/disease"}}
+  },
+  "$defs": {
+    "association": {"type": "object", "properties": {
+      "examType": {"enum": ["A1", "A2", "A3A4", "X", "single", "multiple", "term", "short", "case", "image", "fill", "matching"]},
+      "classificationNote": {"type": "string"}, "system": {"type": "string"},
+      "diseaseIds": {"type": "array", "items": {"type": "string"}}, "knowledgeIds": {"type": "array", "items": {"type": "string"}},
+      "atlasLinks": {"type": "array", "items": {"$ref": "#/$defs/link"}}
+    }},
+    "link": {"type": "object", "required": ["title", "url"], "properties": {"title": {"type": "string"}, "url": {"type": "string", "pattern": "^https://"}}},
+    "section": {"type": "array", "items": {"type": "object", "required": ["text", "citation"], "properties": {"text": {"type": "string"}, "citation": {"type": "string", "minLength": 1}}}},
+    "disease": {"type": "object", "required": ["id", "name", "system", "systemLabel", "reviewStatus", "chapterIds", "knowledgeIds", "overview", "etiology", "pathogenesis", "pathology", "clinical", "investigations", "diagnosis", "treatmentPrinciples", "atlasLinks", "questionLinks"], "properties": {
+      "id": {"type": "string"}, "name": {"type": "string"}, "system": {"type": "string"}, "systemLabel": {"type": "string"}, "reviewStatus": {"type": "string"},
+      "chapterIds": {"type": "array", "items": {"type": "string"}}, "knowledgeIds": {"type": "array", "items": {"type": "string"}},
+      "overview": {"$ref": "#/$defs/section"}, "etiology": {"$ref": "#/$defs/section"}, "pathogenesis": {"$ref": "#/$defs/section"}, "pathology": {"$ref": "#/$defs/section"},
+      "clinical": {"$ref": "#/$defs/section"}, "investigations": {"$ref": "#/$defs/section"}, "diagnosis": {"$ref": "#/$defs/section"}, "treatmentPrinciples": {"$ref": "#/$defs/section"},
+      "atlasLinks": {"type": "array", "items": {"$ref": "#/$defs/link"}},
+      "questionLinks": {"type": "array", "items": {"type": "object", "required": ["id", "source", "module", "title"]}}
+    }}
+  }
+}

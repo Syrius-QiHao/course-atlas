@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "extraction.schema.json",
+  "title": "Extracted document interface v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "sourceId",
+    "rawFile",
+    "textBlocks",
+    "images",
+    "review"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "sourceId": {
+      "type": "string"
+    },
+    "rawFile": {
+      "type": "object",
+      "required": [
+        "sha256"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "textBlocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "locator",
+          "text"
+        ]
+      }
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "locator",
+          "path",
+          "sha256"
+        ]
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "status"
+      ]
+    }
+  }
+}

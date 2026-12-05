@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "publicSiteReferenceLimitBytes": 1000000000,
+  "policy": "fail-closed; local work does not authorize public release",
+  "sites": {
+    "course-atlas": {
+      "warningBytes": 41943040,
+      "hardBytes": 52428800
+    },
+    "medical-atlas": {
+      "warningBytes": 754974720,
+      "hardBytes": 943718400
+    },
+    "regional-anatomy-class": {
+      "warningBytes": 209715200,
+      "hardBytes": 262144000
+    },
+    "disease-biology-class": {
+      "warningBytes": 335544320,
+      "hardBytes": 419430400
+    }
+  },
+  "excludedFromRelease": [
+    ".git",
+    "docs",
+    "scripts",
+    "config",
+    "schemas",
+    "shared",
+    "examples",
+    "content-packages",
+    "src",
+    "prompts",
+    "templates"
+  ],
+  "rightsDefault": "unknown",
+  "approvedRedistributionGrants": []
+}

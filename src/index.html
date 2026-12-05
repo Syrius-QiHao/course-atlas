@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#234f3c">
+  <meta name="description" content="温医大整合课程：按学期查找独立课程网站、医学图谱和学习资料。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="温医课程">
+  <title>温医大整合课程</title>
+  <link rel="stylesheet" href="./styles.css?v=BUILD_VERSION">
+  <link rel="stylesheet" href="./maintenance.css?v=BUILD_VERSION">
+  <script src="./vendor/axios-1.21.0.min.js" defer></script>
+  <script src="./vendor/authing-web-5.1.22.js" defer></script>
+  <script src="./auth-config.js?v=BUILD_VERSION" defer></script>
+  <script src="./auth.js?v=BUILD_VERSION" defer></script>
+  <script src="./site-links.js?v=BUILD_VERSION" defer></script>
+  <script src="./courses.js?v=BUILD_VERSION" defer></script>
+  <link rel="stylesheet" href="./medical-library.css?v=BUILD_VERSION">
+  <script src="./medical-library-config.js?v=BUILD_VERSION" defer></script>
+  <script src="./medical-library.js?v=BUILD_VERSION" defer></script>
+  <script src="./app.js?v=BUILD_VERSION" defer></script>
+  <script src="./pwa.js?v=BUILD_VERSION" defer></script>
+
+  <link rel="icon" href="./icons/icon-32.png?v=BUILD_VERSION" type="image/png">
+  <link rel="icon" href="./icons/icon-192.png?v=BUILD_VERSION" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon-20261127.png?v=BUILD_VERSION">
+  <link rel="manifest" href="./manifest.webmanifest?v=BUILD_VERSION">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header"><div class="page-width header-inner">
+    <a class="brand" href="#courses" aria-label="温医大整合课程首页"><img src="./icons/icon-192.png" width="38" height="38" alt=""><span><strong>温医大整合课程</strong><small>课程 · 图谱 · 复习</small></span></a>
+    <nav class="desktop-nav" aria-label="主导航"><a href="#courses" data-route="courses">课程目录</a><a href="#atlas" data-route="atlas">医学图谱</a><a href="#mine" data-route="mine">我的课程</a><a href="#updates" data-route="updates">更新日志</a></nav>
+    <div id="account-actions" class="account-actions"><button class="button account-button" type="button" data-login>登录 / 注册</button></div>
+  </div></header>
+  <main id="main" class="page-width" tabindex="-1">
+    <div id="offline-banner" class="notice" role="status" hidden>当前离线，可查看已缓存的课程入口；进入其他站点需要联网。</div>
+    <div id="update-banner" class="notice update-notice" role="status" hidden><span>新版本已就绪。</span><button type="button" class="text-button" data-apply-update>更新并重新打开</button></div>
+    <section class="welcome"><div><div id="page-eyebrow" class="eyebrow">课程总入口</div><h1 id="page-title">温医大整合课程</h1><p id="page-description">按学期找课程，从已有内容接着学。</p></div><label id="search-label" class="search-box"><span class="sr-only">搜索课程或模块</span><span class="search-mark" aria-hidden="true">⌕</span><input id="course-search" type="search" placeholder="搜索课程或模块" autocomplete="off"></label></section>
+    <section data-page="courses" id="courses-page" aria-labelledby="page-title">
+      <details class="maintenance-notice"><summary><span class="maintenance-title">网站更新安排</span><span class="maintenance-brief">近期主要维护病生与局解题库，其他资料扩充暂缓</span><time datetime="2026-11-28">2026.11.28</time></summary><div class="maintenance-body"><p>近期进入期末复习阶段，我还需要兼顾课程、实验等安排。图谱、切片、影像等资料的核对和网站开发工作量较大，工具使用额度限制也影响了持续整理的效率，因此决定暂缓网站的大规模更新。</p><p>接下来主要维护和补充《疾病的生物学基础》《局部解剖学》的题库；其他课程、图谱、切片及影像资料的扩充暂时暂停，计划寒假有时间后再逐步继续。现有已上线内容继续保留，已经搜集和处理的资料也会保存。</p><p>更新节奏会优先兼顾学业安排和内容准确性，感谢大家理解。</p></div></details>
+      <div class="content-layout"><div class="course-section">
+        <div class="course-toolbar"><h2 id="courses-title" class="sr-only">课程目录</h2><div id="semester-tabs" class="semester-tabs" role="group" aria-label="按学期筛选"></div></div>
+        <p id="courses-description" class="sr-only">按学期进入各门独立课程网站。</p>
+        <div id="course-list" aria-live="polite"><p>正在打开课程目录…</p></div>
+      </div>
+      <aside class="study-sidebar" aria-label="共享资料与最近访问">
+        <section class="atlas-entry"><div class="section-head"><h2>医学图谱</h2></div><div class="atlas-shortcuts"><a href="#atlas" data-atlas="books"><span aria-hidden="true">▤</span>解剖学图谱</a><a href="#atlas" data-atlas="slides"><span aria-hidden="true">◉</span>组织与病理</a><a href="#atlas" data-atlas="manuals"><span aria-hidden="true">▣</span>影像实训</a><a href="#atlas" data-atlas="photos"><span aria-hidden="true">◇</span>局解识图</a></div><a class="text-button" href="#atlas">查看全部图谱</a></section>
+        <section class="rail-section"><h2>最近访问</h2><div id="recent-visits"><p class="secondary">进入一门课程后，会在这里留下访问记录。</p></div></section>
+        <section class="rail-section"><h2>更新日志</h2><article class="log-preview"><time datetime="2026-11-28">2026.11.28</time><p>新增更新安排公告；疾病基础资料与题目补充来源年份。</p></article><a class="text-button" href="#updates">查看全部更新</a></section>
+        <section class="install-entry"><h2>随时回来学习</h2><p id="install-status">可添加到手机或电脑桌面。</p><button type="button" class="text-button" data-install>查看添加方式</button></section>
+      </aside></div>
+    </section>
+    <section data-page="atlas" id="atlas-page" aria-labelledby="atlas-title" hidden>
+      <h2 id="atlas-title" class="sr-only">医学图谱分类</h2><div class="atlas-grid">
+        <article class="atlas-card"><span class="resource-label">解剖学</span><h2>解剖学图谱</h2><p>三本奈特图谱按章节、书签和原PDF页码翻阅；局解章节附对应配图。</p><a class="text-button" href="#atlas" data-atlas="books">进入解剖图谱</a></article>
+        <article class="atlas-card"><span class="resource-label">组织与病理</span><h2>组织学与病理学</h2><p>正常组织虚拟切片、病理显微照片和大体标本，保留资源原站入口。</p><a class="text-button" href="#atlas" data-atlas="slides">查阅组织与病理</a></article>
+        <article class="atlas-card"><span class="resource-label">影像学</span><h2>影像实训</h2><p>按器官系统查找实训手册，查看目录与对应的PDF页码。</p><a class="text-button" href="#atlas" data-atlas="manuals">进入影像实训</a></article>
+        <article class="atlas-card"><span class="resource-label">局部解剖</span><h2>局解识图</h2><p>按部位和课件查找281张局解补充图片，点击放大查看。</p><a class="text-button" href="#atlas" data-atlas="photos">进入局解识图</a></article>
+      </div><p class="page-note">图谱网站更新包已加入1571个奈特正文图页和281张局解补充图片；请先完成对应图谱站的更新。</p>
+    </section>
+    <section data-page="updates" id="updates-page" aria-labelledby="updates-title" hidden>
+      <h2 id="updates-title" class="sr-only">更新记录</h2><div class="update-list"><article><time datetime="2026-11-28">2026.11.28</time><div><span class="resource-label">更新安排</span><h2>近期以病生与局解题库维护为主</h2><p>期末复习、课程与实验任务较多，资料核对和网站开发的工作量较大，工具使用额度也影响整理效率。其他课程、图谱、切片及影像资料扩充暂缓，计划寒假再逐步继续。现有内容继续保留。</p><p>本次为疾病基础资料和题目补充可核对的来源年份，未确认项保留提示；奈特图谱不新增年份标签。</p></div></article><article><time datetime="2026-11-26">2026.11.26</time><div><span class="resource-label">局部解剖学</span><h2>知识点、口诀、图谱与题目</h2><p>大二上新增局部解剖学课程入口。课程包包含11章、91条知识点、19条记忆辅助和67道已核对题目，配套奈特图谱与新课程图标。</p></div></article>
+        <article><time datetime="2026-11-25">2026.11.25</time><div><span class="resource-label">总网站</span><h2>课程优先，按学期查找</h2><p>课程目录采用两列布局，手机上自动变为单列。保留统一登录，加入共享图谱分类、最近访问和独立的更新日志页面。</p></div></article>
+        <article><time datetime="2026-11-25">2026.11.25</time><div><span class="resource-label">课程与资料</span><h2>四门系统课程独立框架</h2><p>泌尿、免疫、心血管和血液分别建立章节与资料索引。知识点正文、题目与解析继续核对，其他课程未完待续。</p></div></article>
+        <article><time datetime="2026-11-25">2026.11.25</time><div><span class="resource-label">共享医学图谱</span><h2>图谱目录与阅片入口</h2><p>汇总解剖图谱目录、组织病理原站资源、影像实训手册与局解图组索引。</p></div></article>
+        <article><time datetime="2026-11-23">2026.11.23</time><div><span class="resource-label">学习入口</span><h2>学期分类与桌面入口</h2><p>按学期整理课程，加入手机桌面入口和离线目录。疾病基础继续使用原独立网站。</p></div></article>
+      </div>
+    </section>
+  </main>
+  <footer class="page-width site-footer"><span>温医大整合课程</span><div><span>资料随课程持续整理</span><button type="button" class="text-button" data-install>添加到桌面</button></div></footer>
+  <nav class="mobile-nav" aria-label="手机主导航"><a href="#courses" data-route="courses"><span aria-hidden="true">▤</span>课程</a><a href="#atlas" data-route="atlas"><span aria-hidden="true">◉</span>图谱</a><a href="#mine" data-route="mine"><span aria-hidden="true">☆</span>我的课程</a><a href="#updates" data-route="updates"><span aria-hidden="true">◷</span>更新</a></nav>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="account-dialog" aria-labelledby="account-title"><button type="button" class="dialog-close" data-close-dialog aria-label="关闭账号窗口">×</button><div class="eyebrow">统一学习账号</div><h2 id="account-title">账号与学习记录</h2><p id="account-name"></p><p>沿用原来的学习账号。课程收藏和最近访问保存在当前浏览器。</p><p class="secondary">疾病基础的学习记录同步状态以课程站内提示为准。四门新课程目前分别保存本机记录，尚未接入跨设备同步。</p><a id="manage-account" class="button" target="_blank" rel="noopener noreferrer">账号个人中心</a><button type="button" class="text-button" data-logout>退出登录</button></dialog>
+  <dialog id="install-dialog" aria-labelledby="install-title"><button type="button" class="dialog-close" data-close-dialog aria-label="关闭安装指引">×</button><div class="eyebrow">桌面学习入口</div><h2 id="install-title">添加温医课程</h2><p id="install-result" role="status"></p><div id="install-instructions"></div><p class="secondary">离线时可查看已缓存的课程入口。登录、外部阅片和未缓存的课程内容需要联网。</p></dialog>
+  <dialog id="resource-dialog" aria-labelledby="resource-title"><button type="button" class="dialog-close" data-close-dialog aria-label="关闭资料说明">×</button><div class="eyebrow">独立学习站</div><h2 id="resource-title">课程正在准备</h2><p id="resource-description"></p><p>正式网址接入后，就能从这里直接进入。</p></dialog>
+  <noscript><p class="page-width">请启用JavaScript以筛选课程和登录。可直接打开<a href="https://syrius-qihao.github.io/disease-biology-class/">疾病的生物学基础</a>。</p></noscript>
+</body>
+</html>

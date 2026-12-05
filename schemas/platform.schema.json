@@ -1,0 +1,526 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:medical-platform:schema:v1",
+  "$defs": {
+    "Course": {
+      "type": "object",
+      "required": [
+        "id",
+        "schemaVersion",
+        "sourceRecords",
+        "review",
+        "title",
+        "status",
+        "chapterIds",
+        "enabledFeatures"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,180}$"
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "sourceRecords": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "sourceId"
+            ],
+            "properties": {
+              "sourceId": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "draft",
+                "needs-review",
+                "legacy-imported",
+                "approved",
+                "rejected"
+              ]
+            }
+          }
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "chapterIds": {
+          "type": "array"
+        },
+        "enabledFeatures": {
+          "type": "array"
+        }
+      }
+    },
+    "Chapter": {
+      "type": "object",
+      "required": [
+        "id",
+        "schemaVersion",
+        "sourceRecords",
+        "review",
+        "courseId",
+        "title",
+        "knowledgeIds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,180}$"
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "sourceRecords": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "sourceId"
+            ],
+            "properties": {
+              "sourceId": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "draft",
+                "needs-review",
+                "legacy-imported",
+                "approved",
+                "rejected"
+              ]
+            }
+          }
+        },
+        "courseId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "knowledgeIds": {
+          "type": "array"
+        }
+      }
+    },
+    "Knowledge": {
+      "type": "object",
+      "required": [
+        "id",
+        "schemaVersion",
+        "sourceRecords",
+        "review",
+        "courseId",
+        "title",
+        "body"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,180}$"
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "sourceRecords": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "sourceId"
+            ],
+            "properties": {
+              "sourceId": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "draft",
+                "needs-review",
+                "legacy-imported",
+                "approved",
+                "rejected"
+              ]
+            }
+          }
+        },
+        "courseId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "object"
+        }
+      }
+    },
+    "Question": {
+      "type": "object",
+      "required": [
+        "id",
+        "schemaVersion",
+        "sourceRecords",
+        "review",
+        "courseId",
+        "type",
+        "stem",
+        "options",
+        "answer"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,180}$"
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "sourceRecords": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "sourceId"
+            ],
+            "properties": {
+              "sourceId": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "draft",
+                "needs-review",
+                "legacy-imported",
+                "approved",
+                "rejected"
+              ]
+            }
+          }
+        },
+        "courseId": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "stem": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array"
+        },
+        "answer": {
+          "type": "object"
+        }
+      }
+    },
+    "Asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "schemaVersion",
+        "sourceRecords",
+        "review",
+        "kind",
+        "original",
+        "renditions",
+        "rights"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,180}$"
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "sourceRecords": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "sourceId"
+            ],
+            "properties": {
+              "sourceId": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "draft",
+                "needs-review",
+                "legacy-imported",
+                "approved",
+                "rejected"
+              ]
+            }
+          }
+        },
+        "kind": {
+          "type": "string"
+        },
+        "original": {
+          "type": "object"
+        },
+        "renditions": {
+          "type": "array"
+        },
+        "rights": {
+          "type": "object"
+        }
+      }
+    },
+    "Source": {
+      "type": "object",
+      "required": [
+        "id",
+        "schemaVersion",
+        "sourceRecords",
+        "review",
+        "title",
+        "uri",
+        "rights"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,180}$"
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "sourceRecords": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "sourceId"
+            ],
+            "properties": {
+              "sourceId": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "draft",
+                "needs-review",
+                "legacy-imported",
+                "approved",
+                "rejected"
+              ]
+            }
+          }
+        },
+        "title": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "rights": {
+          "type": "object"
+        }
+      }
+    },
+    "Entity": {
+      "type": "object",
+      "required": [
+        "id",
+        "schemaVersion",
+        "sourceRecords",
+        "review",
+        "type",
+        "names",
+        "aliases"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,180}$"
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "sourceRecords": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "sourceId"
+            ],
+            "properties": {
+              "sourceId": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "draft",
+                "needs-review",
+                "legacy-imported",
+                "approved",
+                "rejected"
+              ]
+            }
+          }
+        },
+        "type": {
+          "type": "string"
+        },
+        "names": {
+          "type": "object"
+        },
+        "aliases": {
+          "type": "array"
+        }
+      }
+    },
+    "LearningState": {
+      "type": "object",
+      "required": [
+        "id",
+        "schemaVersion",
+        "sourceRecords",
+        "review",
+        "courseId",
+        "storageKey",
+        "legacyVersion",
+        "payload",
+        "scope"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{0,180}$"
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "sourceRecords": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "sourceId"
+            ],
+            "properties": {
+              "sourceId": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "draft",
+                "needs-review",
+                "legacy-imported",
+                "approved",
+                "rejected"
+              ]
+            }
+          }
+        },
+        "courseId": {
+          "type": "string"
+        },
+        "storageKey": {
+          "type": "string"
+        },
+        "legacyVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "scope": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
