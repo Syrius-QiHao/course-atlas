@@ -1,5 +1,5 @@
 /* Generated performance runtime; source: course-atlas/shared */
-window.StudyBuildVersion="20261205-library-v1-8b44f1d7d8ea";
+window.StudyBuildVersion="20261205-library-v1-748af5f0b6a7";
 (() => {
   'use strict';
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
