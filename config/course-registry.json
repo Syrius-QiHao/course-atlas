@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "releaseVersion": "20261205-library-v1",
+  "releaseVersion": "20261207-author-notice",
   "semesters": [
     {
       "id": "y2s1",
@@ -147,7 +147,8 @@
         "published": true,
         "url": "https://syrius-qihao.github.io/regional-anatomy-class/",
         "local": true
-      }
+      },
+      "paused": true
     }
   },
   "courses": [
@@ -245,7 +246,8 @@
         ],
         "icon": "./icons/regional-anatomy.png",
         "status": "ready"
-      }
+      },
+      "hidden": true
     },
     {
       "id": "signal-transduction",

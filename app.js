@@ -1,5 +1,5 @@
 /* Generated performance runtime; source: course-atlas/shared */
-window.StudyBuildVersion="20261205-library-v1-748af5f0b6a7";
+window.StudyBuildVersion="20261207-author-notice-3a9c06e87021";
 (() => {
   'use strict';
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -85,7 +85,7 @@ if(!window.StudyRuntime){document.querySelector('#main,#app').innerHTML='<sectio
   const $ = selector => document.querySelector(selector);
   if(!Array.isArray(window.PORTAL_COURSES)||!window.StudyLinks){window.StudyRuntime.fail('课程目录文件未载入，请重试。');return;}
   const auth=window.PortalAuth,links=window.StudyLinks;
-  const state={courses:window.PORTAL_COURSES||[],semesters:window.PORTAL_SEMESTERS||[],semester:'all',view:'all',page:'courses',search:'',user:null,favorites:[],checking:false};
+  const state={courses:(window.PORTAL_COURSES||[]).filter(c=>!c.hidden),semesters:window.PORTAL_SEMESTERS||[],semester:'all',view:'all',page:'courses',search:'',user:null,favorites:[],checking:false};
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   let toastTimer,accountReady=false;
   function toast(message){clearTimeout(toastTimer);$('#toast').textContent=message;$('#toast').hidden=false;toastTimer=setTimeout(()=>{$('#toast').hidden=true},5000);}
@@ -152,5 +152,6 @@ if(!window.StudyRuntime){document.querySelector('#main,#app').innerHTML='<sectio
   window.addEventListener('online',refreshAccount);
   window.addEventListener('storage',e=>{if(e.key==='course-portal-recent-v1')renderRecent();else if(e.key===null||e.key?.startsWith('authing-spa:1:6aef571a088cf3e3567dceec:'))refreshAccount();else if(e.key?.startsWith('course-portal-favorites-v2:')){state.favorites=auth?.readFavorites()||[];renderCourses();}});
   document.querySelectorAll('[data-atlas]').forEach(a=>{a.href=links?.url('atlas',a.dataset.atlas)||'#atlas';});
+  $('#author-notice-slot').innerHTML=window.AuthorNotice?.render()||'';
   applyRoute();renderRecent();renderAccount();refreshAccount().finally(()=>{accountReady=true;if(location.hash==='#account')accountDialog();});
 })();

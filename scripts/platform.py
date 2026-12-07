@@ -132,14 +132,14 @@ def do_extraction(args):
 def registry_outputs():
  registry=load_json(PORTAL/'config/course-registry.json');validate_registry(registry);shared=PORTAL/'shared';defs={}
  for key,s in registry['sites'].items():
-  defs[key]={k:v for k,v in s['legacy'].items() if k not in ['published','status']};defs[key].update(name=s['name'],url=s['url'],folder=s['folder'],published=s['status'] in ['ready','partial','framework'],local=s['legacy'].get('local',False),status=s['status'])
+  defs[key]={k:v for k,v in s['legacy'].items() if k not in ['published','status']};defs[key].update(name=s['name'],url=s['url'],folder=s['folder'],published=s['status'] in ['ready','partial','framework'],local=s['legacy'].get('local',False),status=s['status'],paused=s.get('paused',False))
  courses=[]
  for c in registry['courses']:
   old=copy.deepcopy(c['legacy']);labels={x['hash']:x['label'] for x in old.get('shortcuts',[])}
-  old.update(id=c['id'],siteKey=c.get('siteId') or c['id'],name=c['title'],semester=c['semester'],status=c['status'],shortcuts=[{'hash':f,'label':labels.get(f,f)} for f in c['enabledFeatures']]);courses.append(old)
+  old.update(id=c['id'],siteKey=c.get('siteId') or c['id'],name=c['title'],semester=c['semester'],status=c['status'],hidden=c.get('hidden',False),shortcuts=[{'hash':f,'label':labels.get(f,f)} for f in c['enabledFeatures']]);courses.append(old)
  nav='window.STUDY_SITES='+json.dumps(defs,ensure_ascii=False,separators=(',',':'))+';\n'+(shared/'navigation.js').read_text(encoding='utf8')
  runtime=(shared/'runtime.js').read_text(encoding='utf8');media=(shared/'media.css').read_text(encoding='utf8');learning=(shared/'learning.js').read_bytes().decode('utf8')
- bodies={};styles={};htmls={};input_hash=[canonical(registry),runtime.encode(),media.encode(),learning.encode(),nav.encode()]+[(shared/name).read_bytes() for name in ['medical-library.js','medical-library.css']]
+ bodies={};styles={};htmls={};input_hash=[canonical(registry),runtime.encode(),media.encode(),learning.encode(),nav.encode()]+[(shared/name).read_bytes() for name in ['medical-library.js','medical-library.css','author-notice.js','author-notice.css']]
  marker='/* End generated performance runtime. */\n';style_marker='/* Generated media styles; source: media.css */'
  for repo in REPOS:
   source=PORTAL/'src' if repo=='course-atlas' and (PORTAL/'src').is_dir() else SITES/repo
@@ -149,7 +149,7 @@ def registry_outputs():
   input_hash.extend([bodies[repo].encode(),styles[repo].encode(),htmls[repo].encode()])
   # Include directly referenced local assets in build/cache invalidation. Generated
   # wrappers are covered above; hashing their versioned output would be circular.
-  generated={'medical-library.js','medical-library.css','app.js','styles.css','runtime.js','media.css','learning.js','site-links.js','courses.js','courses.json'}
+  generated={'author-notice.js','author-notice.css','medical-library.js','medical-library.css','app.js','styles.css','runtime.js','media.css','learning.js','site-links.js','courses.js','courses.json'}
   paths=re.findall(r'(?:src|href)="(\./[^"?#]+)',htmls[repo])+registry['cacheExtra'].get(repo,[])
   for relative in sorted(set(paths)):
    if relative.removeprefix('./') in generated:continue
@@ -162,7 +162,7 @@ def registry_outputs():
   outputs[repo+'/site-links.js']=nav
   preamble='window.StudyBuildVersion='+json.dumps(version)+';\n'+(nav+'\n' if repo=='disease-biology-class' else '')+runtime
   outputs[repo+'/runtime.js']=runtime;outputs[repo+'/media.css']=media
-  for helper in ['medical-library.js','medical-library.css']:outputs[repo+'/'+helper]=(shared/helper).read_text(encoding='utf8')
+  for helper in ['medical-library.js','medical-library.css','author-notice.js','author-notice.css']:outputs[repo+'/'+helper]=(shared/helper).read_text(encoding='utf8')
   outputs[repo+'/app.js']='/* Generated performance runtime; source: course-atlas/shared */\n'+preamble+'\n'+marker+bodies[repo]
   outputs[repo+'/styles.css']=styles[repo]+'\n'+style_marker+'\n'+media
   outputs[repo+'/index.html']=htmls[repo].replace('BUILD_VERSION',version)

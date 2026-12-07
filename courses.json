@@ -46,7 +46,8 @@
       "siteKey": "disease-biology",
       "framework": false,
       "icon": "./icons/disease-biology.png",
-      "status": "ready"
+      "status": "ready",
+      "hidden": false
     },
     {
       "id": "regional-anatomy",
@@ -77,7 +78,8 @@
         }
       ],
       "icon": "./icons/regional-anatomy.png",
-      "status": "ready"
+      "status": "ready",
+      "hidden": true
     },
     {
       "id": "signal-transduction",
@@ -92,7 +94,8 @@
       "shortcuts": [],
       "siteKey": "signal-transduction",
       "framework": false,
-      "status": "planned"
+      "status": "planned",
+      "hidden": false
     },
     {
       "id": "diagnostics",
@@ -107,7 +110,8 @@
       "shortcuts": [],
       "siteKey": "diagnostics",
       "framework": false,
-      "status": "planned"
+      "status": "planned",
+      "hidden": false
     },
     {
       "id": "therapeutics",
@@ -122,7 +126,8 @@
       "shortcuts": [],
       "siteKey": "therapeutics",
       "framework": false,
-      "status": "planned"
+      "status": "planned",
+      "hidden": false
     },
     {
       "id": "human-development",
@@ -137,7 +142,8 @@
       "shortcuts": [],
       "siteKey": "human-development",
       "framework": false,
-      "status": "planned"
+      "status": "planned",
+      "hidden": false
     },
     {
       "id": "urinary-system",
@@ -153,7 +159,8 @@
         "题库待核"
       ],
       "shortcuts": [],
-      "status": "planned"
+      "status": "planned",
+      "hidden": false
     },
     {
       "id": "immune-system-diseases",
@@ -169,7 +176,8 @@
         "题库待核"
       ],
       "shortcuts": [],
-      "status": "planned"
+      "status": "planned",
+      "hidden": false
     },
     {
       "id": "cardiovascular-system",
@@ -198,7 +206,8 @@
           "label": "题库"
         }
       ],
-      "status": "framework"
+      "status": "framework",
+      "hidden": false
     },
     {
       "id": "hematology",
@@ -214,7 +223,8 @@
         "题库待核"
       ],
       "shortcuts": [],
-      "status": "planned"
+      "status": "planned",
+      "hidden": false
     }
   ]
 }
